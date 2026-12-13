@@ -43,10 +43,12 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
 .links a:hover{color:var(--ink);background:var(--s2)}
 .links a:active{transform:scale(.96)}
 .chips{display:none}
+nav.top .cvb{margin-left:8px}
 @media(max-width:860px){
  .links{display:none}
  nav.top .wrap{height:64px}
  nav.top .btn{margin-left:auto;min-height:42px;padding:0 18px}
+ nav.top .cvb{display:none}
  .chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
  .chips::-webkit-scrollbar{display:none}
  .chips a{flex:none;padding:9px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--mut);transition:all .2s}
@@ -59,9 +61,10 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
   <div class="links">
    <a href="#work" data-go="work">Work</a><a href="#experience" data-go="experience">Experience</a><a href="#about" data-go="about">About</a><a href="#content" data-go="content">Content</a><a href="#contact" data-go="contact">Contact</a>
   </div>
+  <a class="btn cvb" href="https://josiah345.github.io/Josiah-Oboko-CV.pdf" target="_blank" rel="noopener">Download CV <span class="ar">↓</span></a>
   <a class="btn p" href="#contact" data-go="contact">Let's talk <span class="ar">→</span></a>
  </div>
- <div class="chips"><a href="#work" data-go="work">Work</a><a href="#experience" data-go="experience">Experience</a><a href="#about" data-go="about">About</a><a href="#content" data-go="content">Content</a><a href="#contact" data-go="contact">Contact</a></div>
+ <div class="chips"><a href="#work" data-go="work">Work</a><a href="#experience" data-go="experience">Experience</a><a href="#about" data-go="about">About</a><a href="#content" data-go="content">Content</a><a href="#contact" data-go="contact">Contact</a><a href="https://josiah345.github.io/Josiah-Oboko-CV.pdf" target="_blank" rel="noopener">CV ↓</a></div>
 </nav>
 
 <main id="home-view">
@@ -279,6 +282,7 @@ section.blk{padding:clamp(64px,9vw,120px) 0}
   <h2>Let's make <em class="s">something.</em></h2>
   <p>Looking for a Unity developer, a VR intern or someone to test your game? Send me a message.</p>
   <a class="mail" href="mailto:obokojosiah@gmail.com">obokojosiah@gmail.com <span>→</span></a>
+  <div style="margin-top:22px"><a class="btn" style="border-color:var(--on);color:var(--on)" href="https://josiah345.github.io/Josiah-Oboko-CV.pdf" target="_blank" rel="noopener">Download my CV <span class="ar">↓</span></a></div>
   <div class="cl">
    <a href="https://github.com/josiah345" target="_blank" rel="noopener"><b>GitHub</b><span>josiah345</span></a>
    <a href="https://www.linkedin.com/in/josiah-oboko-a764992b5/" target="_blank" rel="noopener"><b>LinkedIn</b><span>Josiah Oboko</span></a>
