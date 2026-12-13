@@ -108,7 +108,7 @@ nav.top .cvb{margin-left:8px}
   <div class="reel" id="reel">
    <img class="sl on" src="img/level-design-245.jpg" alt="Tree-lined path leading to a small blue-roofed cottage" data-t="Level Design" data-id="level-design">
    <img class="sl" src="img/ff-158.jpg" alt="First-person view of a mushroom boss in a dark factory" data-t="Fungal Factory" data-id="fungal-factory">
-   <div class="sl ph" data-t="Video Mapping" data-id="" data-g="#3a2f6a"></div>
+   <img class="sl" src="img/vm-poster.jpg" alt="Friend or Trend video mapping poster" data-t="Friend or Trend" data-id="friend-or-trend">
    <img class="sl" src="img/vr-shooting-135.jpg" alt="VR hands holding a pistol at a shooting range with targets" data-t="VR Shooting Game" data-id="vr-shooting-game">
    <img class="sl" src="img/vj-640.jpg" alt="VR hands bagging groceries at a checkout" data-t="VR Job Moments" data-id="vr-job-moments">
    <div class="sl ph" data-t="MotionV" data-id="motionv" data-g="#285f2e"></div>
@@ -400,7 +400,18 @@ const P=[
    ['Four areas','Start path, coin exploration, rock-jumping challenge and the cottage ending.'],
    ['Player guidance','A clear main path and landmarks you can see from far away.'],
    ['Sound','Music, 3D ambient sounds and interactive sound effects.']]],
-  ['Built with',['Unity, free Unity assets. Solo.']]]}
+  ['Built with',['Unity, free Unity assets. Solo.']]]},
+{id:'friend-or-trend',t:'Friend or Trend',f:1,tags:['MadMapper','Unity','Team of 6'],
+ img:'img/vm-poster.jpg',pos:'50% 0%',hero:'img/vm-towers.jpg',gal:['img/vm-hearts.jpg','img/vm-connection.jpg','img/vm-buynow.jpg','img/vm-poster.jpg'],
+ line:'A video mapping experience about friendship versus online trends, with an interactive poster the audience votes on.',
+ meta:[['Role','Interaction & mapping'],['Team','6 students, IADE'],['Tools','Unity, MadMapper'],['Shown','6 March 2026']],
+ sum:'A projection-mapped tower and an interactive poster. The audience chooses: Friend or Trend.',
+ secs:[
+  ['What I did',null,[
+   ['Interactive poster','Built the poster interactions in Unity: hearts that multiply, and a Buy Now price that drops to zero.'],
+   ['Voting system','The audience votes Friend or Trend, and the poster reacts to the result.'],
+   ['Projection mapping','Mapped the Friend and Trend visuals onto the tower in MadMapper.']]],
+  ['Built with',['Unity, MadMapper. Team of 6 with Nina Nwamkpa, Margarida Ferreira, Petra Zelenika, Charlotte Estremanho and Dorcas Oboko.']]]}
 ];
 
 const XP=[
@@ -416,7 +427,7 @@ const MQ=['Gameplay','Unity','VR','C#','Level design','Animation states','Enemy 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const art=(a,t)=>{let dots='';let s=7;for(let i=0;i<26;i++){s=(s*9301+49297)%233280;const x=s/233280*800;s=(s*9301+49297)%233280;const y=s/233280*500;s=(s*9301+49297)%233280;const r=2+s/233280*9;dots+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#7cff3a" opacity="${(.08+r/60).toFixed(2)}"/>`}
  return `<div class="art" style="--g1:${a.g}"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">${dots}</svg><span class="w">${esc(t)}</span></div>`};
-const media=p=>p.loop?`<video src="${p.loop}" poster="${p.img}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.t)} gameplay"></video>`:p.img?`<img src="${p.img}" alt="${esc(p.t)} gameplay" loading="lazy">`:art(p.art,p.t);
+const media=p=>p.loop?`<video src="${p.loop}" poster="${p.img}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.t)} gameplay"></video>`:p.img?`<img src="${p.img}" alt="${esc(p.t)} gameplay" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>`:art(p.art,p.t);
 
 document.getElementById('cards').innerHTML=P.map(p=>`<a class="card${p.f?' f':''}" href="#${p.id}">
  <div class="m">${media(p)}<span class="bd">↗</span></div>
