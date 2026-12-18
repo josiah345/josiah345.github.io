@@ -1,0 +1,65 @@
+name: Update YouTube subscriber count
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # daily at 06:17 UTC
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch subscriber count and update index.html
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CHANNEL_ID: UC52BgMx98OcwbRR2fJoKplw
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request
+
+          key = os.environ.get("YOUTUBE_API_KEY")
+          if not key:
+              sys.exit("YOUTUBE_API_KEY secret is not set")
+
+          url = ("https://www.googleapis.com/youtube/v3/channels"
+                 f"?part=statistics&id={os.environ['CHANNEL_ID']}&key={key}")
+          with urllib.request.urlopen(url, timeout=30) as r:
+              data = json.load(r)
+
+          items = data.get("items") or []
+          if not items:
+              sys.exit(f"Channel not found: {data}")
+          stats = items[0]["statistics"]
+          if stats.get("hiddenSubscriberCount"):
+              sys.exit("Subscriber count is hidden on this channel")
+          count = f"{int(stats['subscriberCount']):,}"
+          print(f"Subscribers: {count}")
+
+          path = "index.html"
+          html = open(path, encoding="utf-8").read()
+          new = re.sub(r'(<div class="big">)[\d,]+( <em class="s">subscribers</em>)',
+                       rf"\g<1>{count}\g<2>", html)
+          new = re.sub(r"(YouTube & Discord · )[\d,]+( subscribers)",
+                       rf"\g<1>{count}\g<2>", new)
+          if new != html:
+              open(path, "w", encoding="utf-8").write(new)
+              print("index.html updated")
+          else:
+              print("No change")
+          PY
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update YouTube subscriber count"
+          git push
